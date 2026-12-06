@@ -103,6 +103,8 @@ iOS 仍然无法在 Windows 本机编译，但可以**不花一分钱**出包：
 4. 把 IPA 拖进 Sideloadly，填**普通 Apple ID**（不用付费开发者账号），点 Start；手机上到「设置 → 通用 → VPN与设备管理」信任开发者。iOS 16+ 需先开启「开发者模式」。
 5. 免费 Apple ID 签名 **7 天过期**、最多 **3 个侧载 App**；到期用 Sideloadly 重新签一次即可。也可用 AltStore / SideStore 自动续签（AltServer 支持 Windows）。
 
+系统要求：iOS 16+（Capacitor 9 插件硬性要求最低 16.0，iOS 15 设备无法安装此 IPA）。
+
 限制：免费方案不能上架 App Store / TestFlight，iOS 上也做不到静默覆盖更新；新版本需要重新下载 IPA 并侧载。若只想自己用，也可以直接用手机浏览器访问电脑地址并「添加到主屏幕」，功能一样且完全不受签名限制。
 
 本地有 Mac 时，在 `ios/` 执行 `bash build-unsigned-ipa.sh` 可直接生成同样的未签名 IPA；`bash build-ipa.sh` 保留给已有付费开发者账号、需要正式签名/上架的场景（Capacitor 9 使用 SPM，脚本已改为 `-project App.xcodeproj`）。

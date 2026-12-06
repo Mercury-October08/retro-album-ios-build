@@ -35,6 +35,11 @@ jobs:
       - name: Sync Capacitor iOS
         run: npx cap sync ios
 
+      - name: Set iOS deployment target to 16
+        run: |
+          perl -pi -e 's/\.iOS\(\.v15\)/.iOS(.v16)/' ios/App/CapApp-SPM/Package.swift
+          perl -pi -e 's/IPHONEOS_DEPLOYMENT_TARGET = 15\.0;/IPHONEOS_DEPLOYMENT_TARGET = 16.0;/g' ios/App/App.xcodeproj/project.pbxproj
+
       - name: Build unsigned iOS app
         run: |
           xcodebuild \

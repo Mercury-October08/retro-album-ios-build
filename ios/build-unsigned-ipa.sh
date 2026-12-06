@@ -13,6 +13,10 @@ test -f dist/index.html || { echo "web build missing"; exit 1; }
 echo "==> 2/4 同步 Capacitor iOS 工程"
 npx cap sync ios
 
+# Capacitor 9 插件要求 iOS 16+，cap sync 可能把目标写回 15，这里强制修正。
+perl -pi -e 's/\.iOS\(\.v15\)/.iOS(.v16)/' App/CapApp-SPM/Package.swift
+perl -pi -e 's/IPHONEOS_DEPLOYMENT_TARGET = 15\.0;/IPHONEOS_DEPLOYMENT_TARGET = 16.0;/g' App/App.xcodeproj/project.pbxproj
+
 echo "==> 3/4 编译未签名 iOS App"
 cd ios/App
 xcodebuild \
