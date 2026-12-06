@@ -76,7 +76,7 @@ iOS 用 Safari，Android 用 Chrome 体验最好。
 |------|------|------|
 | Windows | `Retro相册-Setup-1.1.0.exe` | NSIS 安装版，可自选安装目录、建桌面快捷方式；支持覆盖安装升级 |
 | Android | `Retro相册-1.1.0.apk` | 正式签名 release 版（V2 签名），Android 7.0+；支持覆盖安装升级 |
-| iOS | `Retro相册-unsigned.ipa`（GitHub Actions 生成，需自签） | 免费：公开仓库 Actions 编译；Windows 用 Sideloadly 自签安装 |
+| iOS | `release/ios/Retro相册-unsigned.ipa`（GitHub Actions 生成，需自签） | 免费：公开仓库 Actions 编译；Windows 用 Sideloadly 自签安装 |
 
 ### 安装与升级
 
