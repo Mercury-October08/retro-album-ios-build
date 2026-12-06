@@ -1,0 +1,12 @@
+{
+  "name": "Retro相册",
+  "short_name": "Retro相册",
+  "description": "你的照片只存在自己的电脑里",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#111827",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

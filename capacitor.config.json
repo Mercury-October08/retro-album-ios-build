@@ -1,0 +1,11 @@
+{
+  "appId": "com.retroalbum.app",
+  "appName": "Retro相册",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
