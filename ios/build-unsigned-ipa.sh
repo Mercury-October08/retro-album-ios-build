@@ -20,13 +20,14 @@ xcodebuild \
   -target App \
   -configuration Release \
   -destination 'generic/platform=iOS' \
-  -derivedDataPath build/ios \
+  SYMROOT="$PWD/build/ios" \
+  OBJROOT="$PWD/build/ios" \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGNING_REQUIRED=NO \
   build
 
 echo "==> 4/4 打包 IPA"
-APP="$(find build/ios/Build/Products/Release-iphoneos -maxdepth 1 -name 'App.app' -type d | head -n 1)"
+APP="$(find build/ios/Release-iphoneos -maxdepth 1 -name 'App.app' -type d | head -n 1)"
 test -n "$APP" || { echo "App.app not found"; exit 1; }
 mkdir -p build/ipa/Payload
 cp -R "$APP" build/ipa/Payload/
